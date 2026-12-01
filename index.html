@@ -36,7 +36,7 @@
         character => character.charCodeAt(0)
       );
       const key = await crypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['decrypt']);
-      const response = await fetch('gift.bin');
+      const response = await fetch('gift.bin' + location.search, { cache: 'no-cache' });
       if (!response.ok) throw new Error('Gift download failed');
       const payload = await response.arrayBuffer();
       const plaintext = await crypto.subtle.decrypt(
